@@ -39,7 +39,7 @@ Subscribers who already followed this feed are sent to <https://hour.gg/podcast.
 
 ## Installation
 
-You need Git, Ruby 3.3.4, Bundler, Node.js, Yarn, and ffmpeg. Ruby 3.3.4 is the interpreter [GitHub Pages is running](https://pages.github.com/versions.json). [.ruby-version](.ruby-version) records it. The [Gemfile](Gemfile) pins `github-pages` 232, the gem version on that same page. [.node-version](.node-version) pins Node.js. [package.json](package.json) pins Yarn 4.18.0 through `packageManager`.
+You need Git, Ruby 3.3, Bundler, Node.js, Yarn, and ffmpeg. GitHub Pages runs the 3.3 series. [.ruby-version](.ruby-version) records that series, and `rv` installs the latest patch of it. The [Gemfile](Gemfile) pins `github-pages` 232, the gem version on [pages.github.com/versions.json](https://pages.github.com/versions.json). [.node-version](.node-version) pins Node.js. [package.json](package.json) pins Yarn 4.18.0 through `packageManager`.
 
 GitHub Pages does not read [Gemfile.lock](Gemfile.lock), so that file is gitignored. A lockfile would describe a build Pages will not run. [pages-gem issue 768](https://github.com/github/pages-gem/issues/768)
 
@@ -220,13 +220,13 @@ Jekyll writes `_site/`. That directory is gitignored.
 The project administrator completes these maintenance tasks each month. If they are 3+ months late, please remind them or send your own issue/pull request.
 
 1. Identify external Actions in [.github/workflows](.github/workflows) and look for available new versions. Review and update them if it is safe. GitHub-supported Actions (under the actions/ organization) may require only cursory review. Send a pull request when updates are available.
-1. Update the Ruby pin and the `github-pages` pin to the versions GitHub Pages is running.
+1. Update the Ruby pin to the series GitHub Pages is running, and the `github-pages` pin to the version on that same page. Newer GitHub-hosted runner images publish only the latest patch of each series, so [.ruby-version](.ruby-version) holds the series and [ruby/setup-ruby](https://github.com/ruby/setup-ruby#supported-platforms) installs the latest patch of that series.
 
    ```sh
    curl -s https://pages.github.com/versions.json
    ```
 
-   Write the `ruby` value to [.ruby-version](.ruby-version) and the `github-pages` value to [Gemfile](Gemfile).
+   Write the series of the `ruby` value to [.ruby-version](.ruby-version) and the `github-pages` value to [Gemfile](Gemfile).
 
 1. Look for new Yarn and Node.js LTS versions. Update `packageManager` in [package.json](package.json) and [.node-version](.node-version) when you adopt them. Run `yarn install` and commit `yarn.lock`.
 1. Read Apple's [RSS requirements](https://podcasters.apple.com/support/823-podcast-requirements) and [audio requirements](https://podcasters.apple.com/support/893-audio-requirements) again. Change the feed or the encode instructions when those pages change.
@@ -248,6 +248,7 @@ We specifically will not add comments, a second media host, or a feed that diver
 1. This project is built based on [best practices documented in project-template](https://github.com/fulldecent/project-template), release v1.4.1.
 1. [EditorConfig](.editorconfig) and the lint workflow layout are taken from that release. [.gitignore](.gitignore) starts with that file and then follows [GitHubPages.gitignore](https://github.com/github/gitignore/blob/main/GitHubPages.gitignore). Yarn setup follows the Node.js and GitHub Pages templates: Corepack, Yarn 4.18.0, `yarn install --immutable`.
 1. We use the github-pages gem at the version on [pages.github.com/versions.json](https://pages.github.com/versions.json). GitHub Pages ignores `Gemfile.lock`. [pages-gem issue 768](https://github.com/github/pages-gem/issues/768)
+1. This project follows the Ruby series pin in [github-pages-template](https://github.com/fulldecent/github-pages-template), release 1.9.1. [.ruby-version](.ruby-version) records the Pages Ruby series. Newer GitHub Actions runner images publish only the latest patch of each series, so CI and `rv` install that latest patch. [setup-ruby supported platforms](https://github.com/ruby/setup-ruby#supported-platforms)
 1. [rv](https://github.com/spinel-coop/rv) is how we install that Ruby. Homebrew's `bundle` is a different interpreter than [.ruby-version](.ruby-version).
 1. The feed follows Apple's [podcast RSS requirements](https://podcasters.apple.com/support/823-podcast-requirements). The encode settings follow Apple's [audio requirements](https://podcasters.apple.com/support/893-audio-requirements). Chapters follow [Using chapters on Apple Podcasts](https://podcasters.apple.com/support/2482-using-chapters-on-apple-podcasts), ffmpeg's [metadata format](https://ffmpeg.org/ffmpeg-formats.html#Metadata-1), and the Podcasting 2.0 [chapters tag](https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md#chapters).
 1. This project is released under the [MIT license](LICENSE.md).

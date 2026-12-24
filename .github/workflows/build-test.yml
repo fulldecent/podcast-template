@@ -2,7 +2,7 @@
 #
 # Build the Jekyll site and check the sample feed.
 #
-# Ruby is the version GitHub Pages publishes at https://pages.github.com/versions.json
+# Ruby is the series GitHub Pages publishes at https://pages.github.com/versions.json; setup-ruby installs the latest patch of that series
 # The github-pages gem version is pinned in the Gemfile for the same reason.
 # GitHub Pages ignores Gemfile.lock: https://github.com/github/pages-gem/issues/768
 
@@ -43,7 +43,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: .ruby-version
+          ruby-version: .ruby-version # Pages series; setup-ruby installs the latest patch of that series on the runner
 
       - name: Install gems
         run: bundle install
